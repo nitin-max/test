@@ -1,0 +1,14 @@
+name: iteration-01-ci
+on:
+  push: { paths: ["iteration-01/**"] }
+  pull_request: { paths: ["iteration-01/**"] }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: iteration-01/app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt pytest pytest-mock pytest-cov moto
+      - run: pytest -q --cov=. --cov-report=term-missing
