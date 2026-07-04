@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Sid": "DataApi", "Effect": "Allow",
+      "Action": ["rds-data:ExecuteStatement"],
+      "Resource": "arn:aws:rds:us-west-2:650439565902:cluster:migratemano" },
+    { "Sid": "ReadDbSecret", "Effect": "Allow",
+      "Action": ["secretsmanager:GetSecretValue"],
+      "Resource": "arn:aws:secretsmanager:us-west-2:650439565902:secret:rds!cluster-3b9631cb-3e8e-4e87-8bc0-ab157f51afea-hPyLDj" },
+    { "Sid": "MemoryEvents", "Effect": "Allow",
+      "Action": ["bedrock-agentcore:CreateEvent", "bedrock-agentcore:ListEvents"],
+      "Resource": "arn:aws:bedrock-agentcore:us-west-2:650439565902:runtime/app_app-VIqZ7yFYlh" }
+  ]
+}
